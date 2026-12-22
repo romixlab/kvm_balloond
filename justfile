@@ -10,8 +10,8 @@ export NEXTEST_TEST_THREADS := if jobs != "" { jobs } else { env_var_or_default(
 default:
     @just --list
 
-# The tests. `just test`: all of them (test-all). `just test --changed`: only the crates changed against main and
-# those depending on them (through changedtests).
+# `--changed` runs only the crates changed against main and those depending on them, through changedtests
+# The tests: all of them (test-all), or with --changed only what changed
 test *flags:
     {{ if flags == "--changed" { "changedtests run" } else { just_executable() + " test-all " + flags } }}
 
